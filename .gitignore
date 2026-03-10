@@ -36,4 +36,5 @@ output/
 # Private chat logs (keep only sample data)
 data/*.txt
 !data/sample_chat_es.txt
+!data/sample_chat_synthetic_en.txt
 !assets/screenshots/*.png

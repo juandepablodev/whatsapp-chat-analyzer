@@ -1,0 +1,7 @@
+# Core dependencies
+matplotlib>=3.7.0
+wordcloud>=1.9.0
+customtkinter>=5.2.0
+
+# Development dependencies
+pytest>=7.0.0

@@ -31,17 +31,16 @@ The GUI was refined through AI-assisted iteration with CustomTkinter, while the 
 │   ├── test_parser.py  # Parser tests
 │   ├── test_analyzer.py # Analyzer tests
 │   └── test_nlp.py     # NLP module tests
-├── assets/             # Internal assets (e.g., logo)
+├── assets/             # Internal assets (logo and app screenshots)
 ├── data/               # Sample chat log data
-├── requirements.txt
-└── LICENSE
+└── requirements.txt
 ```
 
 ## Installation
 
 ```bash
 # Clone the repository
-git clone https://github.com/yourusername/whatsapp-chat-analyzer.git
+git clone https://github.com/juandepablodev/whatsapp-chat-analyzer
 cd whatsapp-chat-analyzer
 
 # Install dependencies
@@ -58,22 +57,21 @@ To launch the full graphical interface with dashboards and interactive data:
 python -m src.gui
 ```
 This proyect includes a synthetic WhatsApp-style sample chat created for demonstration and testing purposes. You can find the transcription in the `data/` directory.
-However, you can use your own chat logs if you want to.
 
 ### CLI Options (Headless Mode)
 
 ```bash
 # Analyze a specific user
-python -m src.cli data/bigbangtheory_es.txt --user Sheldon
+python -m src.cli data/sample_chat_synthetic_en.txt --user Chloe
 
 # Generate visual report
-python -m src.cli data/bigbangtheory_es.txt --report
+python -m src.cli data/sample_chat_synthetic_en.txt --report
 
 # Generate word cloud for a user
-python -m src.cli data/bigbangtheory_es.txt --wordcloud Sheldon
+python -m src.cli data/sample_chat_synthetic_en.txt --wordcloud Chloe
 
 # Save outputs to a directory
-python -m src.cli data/bigbangtheory_es.txt --report --save-to output/
+python -m src.cli data/sample_chat_synthetic_en.txt --report --save-to output/
 
 # Use iOS format
 python -m src.cli data/mychat.txt --platform ios
@@ -110,10 +108,13 @@ python -m pytest tests/test_analyzer.py -v
 
 ## Algorithm: Characteristic Word Scoring
 
-The NLP module uses a TF-IDF-inspired formula to identify words that are distinctive to a specific user:
+The NLP module uses a TF-IDF-inspired scoring formula to identify words that are distinctive to a specific user:
 
-```
-importance(word) = √( (count_user(word) / total_words_user) × (total_words_rest / count_rest(word)) )
+```text
+importance(word) = sqrt(
+  (count_user(word) / total_words_user) *
+  (total_words_rest / (count_rest(word) + 1))
+)
 ```
 
 Words with high usage by the target user and low usage by others receive the highest scores, making them appear larger in the word cloud.
@@ -137,5 +138,3 @@ Below are some screenshots of the application in action taken with the export fe
 
 ![Chloe Keywords Preview](assets/screenshots/chloe_keywords.png)
 *Figure 3: Word Cloud for a specific user.*
-
-
